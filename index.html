@@ -172,6 +172,41 @@ section .war .lead{color:#fff}section .war .r .b{background:#fff;color:#1a1a1a}s
 <label for="heat"><span>Warm the panel</span><span id="hv">Cool</span></label>
 <input id="heat" type="range" min="0" max="100" value="0"></div>
 </div></div>
+<style>
+.nano{background:#1a1a1a;color:#fff;margin-top:72px;padding:72px 0}
+.nano .lead{color:#fff;max-width:66ch}
+.nano .mol{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:32px 48px;align-items:center;margin-top:36px}
+.nano canvas{width:100%;aspect-ratio:16/10;display:block;border-radius:6px;background:#07101f}
+.nano .st{display:grid;gap:10px}.nano .st button{text-align:left;background:transparent;color:#fff;border:2px solid #6b6b6b;border-radius:6px;padding:15px 18px;cursor:pointer;line-height:1.4}
+.nano .st button b{display:block;font-size:20px;font-weight:800}.nano .st button:hover{border-color:#fff}.nano .st button[aria-pressed=true]{background:#fff;color:#1a1a1a;border-color:#fff}
+.nano h3{font-size:26px;font-weight:800;margin-top:56px}
+.nsc{margin-top:22px;position:relative}.nsc div{display:grid;grid-template-columns:190px minmax(0,1fr);align-items:center;gap:16px;padding:9px 0}
+.nsc span b{display:block;font-weight:700;line-height:1.2}.nsc span{font-size:15px;color:#d0d0d0;line-height:1.3}.nsc span b{color:#fff;font-size:17px}
+.nsc u{display:block;height:26px;border-radius:3px;text-decoration:none;background:repeating-linear-gradient(90deg,#ffffff2e 0 1px,transparent 1px 20%);border-right:1px solid #ffffff2e}.nsc u i{display:block;height:100%;border-radius:3px;background:#8a8a8a}.nsc .n u i{background:#2fb4ff}
+.nano small{display:block;font-size:14px;color:#d0d0d0;margin-top:12px}
+.why{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 48px;margin-top:44px}.why p b{display:block;font-size:20px;font-weight:800;margin-bottom:4px}
+section .w.war{margin-top:0!important}
+@media(max-width:860px){.nano{padding:52px 0;margin-top:52px}.nano .mol,.why{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.nsc div{grid-template-columns:minmax(0,1fr);gap:6px}}
+</style>
+<div class="nano" id="nano"><div class="w">
+<h2>The healing happens at the nanoscale</h2>
+<p class="lead">Nanotechnology is the science of controlling materials between about 1 and 100 nanometers. A nanometer is one billionth of a meter. That's the scale where the molecules in this top coat link up, stretch and pull themselves back.</p>
+<div class="mol"><canvas id="mo" role="img" aria-label="Animated illustration of linked polymer chains stretching under a scratch, warming, and pulling back flat"></canvas>
+<div class="st" id="st" role="group" aria-label="Healing steps">
+<button type="button" data-i="0"><b>A scratch stretches it</b>The top coat is a web of linked polymer chains. A light scratch stretches the links without breaking them.</button>
+<button type="button" data-i="1"><b>Heat gets it moving</b>Sun or engine heat softens the web and gives the chains room to move.</button>
+<button type="button" data-i="2"><b>It pulls itself flat</b>The stretched links pull back toward their original shape, and the mark fades.</button></div></div>
+<h3>How small is nano?</h3>
+<div class="nsc">
+<div><span><b>Human hair</b>About 80,000 nanometers wide</span><u><i style="width:98.1%"></i></u></div>
+<div><span><b>Red blood cell</b>About 7,000 nanometers</span><u><i style="width:76.9%"></i></u></div>
+<div class="n"><span><b>The nanoscale</b>1 to 100 nanometers</span><u><i style="width:40%"></i></u></div>
+<div class="n"><span><b>Strand of DNA</b>2.5 nanometers wide</span><u><i style="width:8%"></i></u></div></div>
+<small>Each line across the bars is 10 times bigger than the one before it.</small>
+<div class="why"><p><b>Why it heals</b>The links act like tiny springs. As long as a scratch only stretches them, warmth lets them return.</p>
+<p><b>Why water rolls off</b>SunTek Reaction and LLumar Valor use Eastman's Tetrashield resin in the top coat. Water beads up on it and carries dirt away.</p></div>
+</div></div>
 <div class="w war"><h2>Backed by the film maker for 10 to 12 years</h2>
 <p class="lead">SunTek and LLumar are both made by Eastman. The warranty depends on which film goes on your vehicle, so ask me which one you'd be getting.</p>
 <div class="r">
@@ -217,6 +252,7 @@ footer{background:#000;color:#c8d2e4;padding:32px 0;font-size:14px}footer b{colo
 <footer><div class="w"><p><b>Josh Hicks, McGrath Toyota of Iowa City</b></p>
 <h2 class="dh">Disclaimers</h2>
 <p>Film coverage: the hex grid is an illustration. Real film is clear. Exact film lines vary by vehicle and trim, and film goes on painted surfaces, not black unpainted trim. Film helps protect against chips and scratches and can't prevent all damage. The self-healing animation is an illustration.</p>
+<p>Science: the molecule view is an illustration and not to scale. Nanoscale definition and sizes are from the National Nanotechnology Initiative (nano.gov) and OSHA.</p>
 <p>Pricing: prices include installation. Confirm current pricing, film and availability for your vehicle with Josh.</p>
 <p>Warranty: SunTek and LLumar warranty lengths are manufacturer's limited warranties on professionally installed film, according to SunTek and LLumar. Restrictions apply. SunTek and LLumar are trademarks of Eastman Chemical Company or its subsidiaries.</p>
 <p>Photos: vehicles shown are for illustration, and dealer inventory may vary. Selector photos are from Wikimedia Commons, cropped, with some plates blanked and the film effect added. The edited CC BY-SA photos are shared under the same license. 2026 RAV4 XLE Premium: <a href="https://commons.wikimedia.org/wiki/File:2026_Toyota_Rav4_XLE_Premium_in_Wind_Chill_Pearl%2C_front_right%2C_2026-10-27.jpg">Elise240SX</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. 2025 Tacoma SR5 Double Cab: <a href="https://commons.wikimedia.org/wiki/File:2025_Toyota_Tacoma_Double_Cab_SR5_4x4_in_Celestial_Silver_Metallic%2C_front_right%2C_2025-10-17.jpg">Elise240SX</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. 2025 4Runner TRD Sport: <a href="https://commons.wikimedia.org/wiki/File:2025_Toyota_4Runner_TRD_Sport_in_Wind_Chill_Pearl%2C_front_right%2C_2025-05-18.jpg">Elise240SX</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. 2026 Grand Highlander Hybrid XLE: <a href="https://commons.wikimedia.org/wiki/File:2026_Toyota_Grand_Highlander_Hybrid_XLE_in_Wind_Chill_Pearl%2C_front_left%2C_07-10-2026.jpg">Cutlass</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>. 2023 Tundra SR5 Double Cab: <a href="https://commons.wikimedia.org/wiki/File:2023_Toyota_Tundra_Double_Cab_SR5_Long_Bed_in_White%2C_Front_Right%2C_04-23-2023.jpg">Elise240SX</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. 2023 Sequoia Limited: <a href="https://commons.wikimedia.org/wiki/File:2023_Toyota_Sequoia_Limited_in_Wind_Chill_Pearl%2C_Front_Right%2C_01-16-2023.jpg">Elise240SX</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. 2025 Camry Hybrid LE: <a href="https://commons.wikimedia.org/wiki/File:2025_Toyota_Camry_Hybrid_LE_in_Celestial_Silver_Metallic%2C_front_left.jpg">Mr.choppers</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</p></div></footer>
@@ -303,5 +339,24 @@ function draw(){const k=Math.min(devicePixelRatio||1,2),W=cv.clientWidth,H=cv.cl
  for(const q of L){const o=Math.max(0,Math.min(1,1.25-t*4.6-q.d*.25));if(!o)continue;const d=Math.hypot(q.x-.62,q.y-.36);c.strokeStyle=`rgba(255,255,255,${o*Math.max(.14,.75-d)})`;c.lineWidth=q.w;c.beginPath();c.arc(q.x*W,q.y*H,q.r*W,q.a,q.a+q.l);c.stroke()}
  $('hv').textContent=t<.06?'Cool':t<.27?'Warming':'Warm'}
 $('heat').oninput=draw;const ro=new ResizeObserver(draw);ro.observe(cv);
+
+// nanoscale healing illustration
+const mo=$('mo'),q=mo.getContext('2d'),NX=19,NY=8,red=matchMedia('(prefers-reduced-motion:reduce)').matches;let mt=0,hold2=red,vis=false,mr=0,lp=0,step=-1;
+const jit=Array.from({length:NX*NY},()=>[rnd()-.5,rnd()-.5,rnd()*6.28]);
+function mol(now){mr=0;const dt=Math.min(.05,(now-lp)/1000||0);lp=now;if(!hold2)mt=(mt+dt)%10;
+ const k=Math.min(devicePixelRatio||1,2),W=mo.clientWidth,H=mo.clientHeight;if(!W)return;if(mo.width!=Math.round(W*k)){mo.width=Math.round(W*k);mo.height=Math.round(H*k)}q.setTransform(k,0,0,k,0,0);
+ const ss=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)},t=mt,dep=ss((t-.5)/1.3)*(1-ss((t-5.2)/2.6)),heat=ss((t-3.2)/1.2)*(1-ss((t-8.6)/1.2)),sn=t<3.2?0:t<5.2?1:2;
+ if(sn!=step){step=sn;document.querySelectorAll('#st button').forEach((b,i)=>b.setAttribute('aria-pressed',i==sn))}
+ q.fillStyle='#07101f';q.fillRect(0,0,W,H);let g=q.createLinearGradient(0,0,0,H*.75);g.addColorStop(0,`rgba(255,120,30,${.42*heat})`);g.addColorStop(1,'rgba(255,120,30,0)');q.fillStyle=g;q.fillRect(0,0,W,H);
+ const X0=-W*.03,DX=W*1.06/(NX-1),Y0=H*.27,DY=H*.78/(NY-1),P=[];
+ for(let j=0;j<NY;j++)for(let i=0;i<NX;i++){const n=jit[j*NX+i],x=X0+i*DX+(j%2?DX*.5:0)+n[0]*DX*.3,u=(x-W*.5)/(W*.1),f=Math.exp(-u*u)*Math.exp(-j*.42)*dep,w=heat*2.6;P.push([x+Math.sin(now/170+n[2])*w+u*f*W*.02,Y0+j*DY+(j?n[1]*DY*.3:0)+f*H*.34+Math.cos(now/150+n[2])*w,x,Y0+j*DY+(j?n[1]*DY*.3:0)])}
+ const at=(i,j)=>P[j*NX+i],L=[];for(let j=0;j<NY;j++)for(let i=0;i<NX;i++){if(i<NX-1)L.push([at(i,j),at(i+1,j)]);if(j<NY-1){const o=j%2?1:0;L.push([at(i,j),at(Math.min(NX-1,i+o),j+1)]);if(i+o-1>=0)L.push([at(i,j),at(i+o-1,j+1)])}}
+ q.beginPath();for(let i=0;i<NX;i++){const a=at(i,0);q[i?'lineTo':'moveTo'](a[0],a[1]-7)}q.strokeStyle='#bfeaff';q.lineWidth=3;q.stroke();
+ for(const[a,b]of L){const dx=b[0]-a[0],dy=b[1]-a[1],d=Math.hypot(dx,dy),z=Math.max(0,Math.min(1,(d/Math.hypot(b[2]-a[2],b[3]-a[3])-1.14)/.6)),px=-dy/d,py=dx/d;q.beginPath();q.moveTo(a[0],a[1]);for(let s=1;s<8;s++){const e=s/8,o=(s%2?1:-1)*DX*.075*(1-z);q.lineTo(a[0]+dx*e+px*o,a[1]+dy*e+py*o)}q.lineTo(b[0],b[1]);q.strokeStyle=z>.05?`rgba(255,${Math.round(210-130*z)},${Math.round(190-150*z)},.95)`:'rgba(70,170,255,.75)';q.lineWidth=1.4+z;q.stroke()}
+ for(const a of P){q.beginPath();q.arc(a[0],a[1],Math.max(2.6,W*.0058),0,7);q.fillStyle='#dff5ff';q.fill()}
+ const tip=1-ss((t-2)/.7);if(dep>.02&&tip>0&&t<3){const y=Y0+dep*H*.34-12-(1-tip)*H*.35;q.beginPath();q.moveTo(W*.5,y);q.lineTo(W*.455,y-H*.3);q.lineTo(W*.545,y-H*.3);q.closePath();q.fillStyle=`rgba(200,200,200,${tip})`;q.fill()}
+ if(vis&&!red)mr=requestAnimationFrame(mol)}
+$('st').onclick=e=>{const b=e.target.closest('button');if(!b)return;mt=red?[2.8,4.6,8][+b.dataset.i]:[.4,3.2,5.2][+b.dataset.i];step=-1;if(red)mol(performance.now())};
+const mio=new IntersectionObserver(e=>{vis=e[0].isIntersecting;if(vis&&!mr){lp=performance.now();mr=requestAnimationFrame(mol)}});mio.observe(mo);if(red){mt=2.8}
 }</script>
 </body></html>
