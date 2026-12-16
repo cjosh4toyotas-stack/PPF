@@ -164,13 +164,31 @@ section .war .lead{color:#fff}section .war .r .b{background:#fff;color:#1a1a1a}s
 .war dt{font-weight:600}.war dt span{display:block;font-weight:400;font-size:15px;color:var(--soft)}.war dd{margin:0;font-size:26px;font-weight:700;color:var(--blue);white-space:nowrap;flex:none}
 @media(max-width:860px){.heal .w,.war .r{grid-template-columns:minmax(0,1fr)}}
 </style>
+<style>
+.lead,.nano .lead,.hero .say,footer p+p,footer .dh~p{max-width:none!important}
+h2,.lead{text-wrap:wrap}
+.lead{font-size:19px}
+.road .ph{max-width:1160px;margin:0 auto;padding-top:56px;width:calc(100% - 40px)}.road .ph img{border-radius:6px}
+.know{padding-top:56px!important}.know .ph2{max-width:1160px;width:calc(100% - 40px);margin:0 auto;border-radius:6px 6px 0 0}.know .card{margin-top:0!important;border-radius:0 0 6px 6px}
+.heal .w{display:block}.heal .duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;margin-top:30px}
+.heal figcaption{font-weight:700;margin-top:10px}.heal #pt{background:#07101f}
+.heal input{-webkit-appearance:none;appearance:none;display:block;height:48px;background:none;cursor:pointer;margin-top:22px;--tc:#1668ff}
+.heal input::-webkit-slider-runnable-track{height:18px;border-radius:9px;background:linear-gradient(90deg,#1668ff,#8cc4ea 26%,#ffd91f 50%,#ff8a1c 75%,#eb0a1e)}
+.heal input::-moz-range-track{height:18px;border-radius:9px;background:linear-gradient(90deg,#1668ff,#8cc4ea 26%,#ffd91f 50%,#ff8a1c 75%,#eb0a1e)}
+.heal input::-webkit-slider-thumb{-webkit-appearance:none;width:36px;height:36px;margin-top:-9px;border-radius:50%;background:#fff;border:7px solid var(--tc);box-shadow:0 1px 5px #0006}
+.heal input::-moz-range-thumb{box-sizing:border-box;width:36px;height:36px;border-radius:50%;background:#fff;border:7px solid var(--tc);box-shadow:0 1px 5px #0006}
+.heal .tk{display:flex;justify-content:space-between;font-weight:800;font-size:18px}
+.heal #hv{font-size:19px;margin-top:12px;min-height:1.55em}
+@media(max-width:700px){.heal .duo{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}.heal canvas{aspect-ratio:1/1}.heal figcaption{font-size:15px;line-height:1.3}.heal #hv{min-height:3.1em}.road .ph{padding-top:34px}.know{padding-top:34px!important}.lead{font-size:17px}}
+</style>
 <section id="film"><div class="heal"><div class="w">
-<div><h2>Light scratches close up with heat</h2>
-<p class="lead">SunTek and LLumar films have a self-healing top coat. Heat from the sun or the engine lets the surface settle back, so wash swirls and light scuffs fade out of the film.</p>
-<p class="lead">It works on light marks in the surface. A deep cut that goes through the film won't heal, but the film took it instead of your paint.</p></div>
-<div><canvas id="cv" role="img" aria-label="Illustration of swirl marks on a red panel fading as heat rises"></canvas>
-<label for="heat"><span>Warm the panel</span><span id="hv">Cool</span></label>
-<input id="heat" type="range" min="0" max="100" value="0"></div>
+<h2>Light scratches close up with heat</h2>
+<p class="lead">SunTek and LLumar films have a self-healing top coat. Heat from the sun or the engine lets the surface settle back, so wash swirls and light scuffs fade out of the film. It works on light marks in the surface. A deep cut that goes through the film won't heal, but the film took it instead of your paint.</p>
+<div class="duo"><figure><canvas id="cv" role="img" aria-label="Illustration of swirl marks on a red panel fading as heat rises"></canvas><figcaption>On the surface</figcaption></figure>
+<figure><canvas id="pt" role="img" aria-label="Simulation of particles in the film speeding up with heat and filling in a scratch"></canvas><figcaption>Inside the film</figcaption></figure></div>
+<input id="heat" type="range" min="0" max="100" value="0" aria-label="Heat, from cold to hot" aria-describedby="hv">
+<div class="tk" aria-hidden="true"><span>Cold</span><span>Warm</span><span>Hot</span></div>
+<p id="hv" aria-live="polite"></p>
 </div></div>
 <style>
 .nano{background:#1a1a1a;color:#fff;margin-top:72px;padding:72px 0}
@@ -249,7 +267,7 @@ footer{background:#000;color:#c8d2e4;padding:32px 0;font-size:14px}footer b{colo
 <footer><div class="w"><p><b>Josh Hicks, McGrath Toyota of Iowa City</b></p>
 <h2 class="dh">Disclaimers</h2>
 <p>Film coverage: the hex grid is an illustration. Real film is clear. Exact film lines vary by vehicle and trim, and film goes on painted surfaces, not black unpainted trim. Film helps protect against chips and scratches and can't prevent all damage. The self-healing animation is an illustration.</p>
-<p>Science: the molecule view is an illustration and not to scale. Nanoscale definition and sizes are from the National Nanotechnology Initiative (nano.gov) and OSHA.</p>
+<p>Science: the particle and molecule views are illustrations and not to scale. Nanoscale definition and sizes are from the National Nanotechnology Initiative (nano.gov) and OSHA.</p>
 <p>Pricing: prices include installation. Confirm current pricing, film and availability for your vehicle with Josh.</p>
 <p>Warranty: the lifetime warranty is subject to the terms, conditions and exclusions in the written warranty. Ask Josh for a copy. SunTek and LLumar are trademarks of Eastman Chemical Company or its subsidiaries.</p>
 <p>Photos: vehicles shown are for illustration, and dealer inventory may vary. Selector photos are from Wikimedia Commons, cropped, with some plates blanked and the film effect added. The edited CC BY-SA photos are shared under the same license. 2026 RAV4 XLE Premium: <a href="https://commons.wikimedia.org/wiki/File:2026_Toyota_Rav4_XLE_Premium_in_Wind_Chill_Pearl%2C_front_right%2C_2026-10-27.jpg">Elise240SX</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. 2025 Tacoma SR5 Double Cab: <a href="https://commons.wikimedia.org/wiki/File:2025_Toyota_Tacoma_Double_Cab_SR5_4x4_in_Celestial_Silver_Metallic%2C_front_right%2C_2025-10-17.jpg">Elise240SX</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. 2025 4Runner TRD Sport: <a href="https://commons.wikimedia.org/wiki/File:2025_Toyota_4Runner_TRD_Sport_in_Wind_Chill_Pearl%2C_front_right%2C_2025-05-18.jpg">Elise240SX</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. 2026 Grand Highlander Hybrid XLE: <a href="https://commons.wikimedia.org/wiki/File:2026_Toyota_Grand_Highlander_Hybrid_XLE_in_Wind_Chill_Pearl%2C_front_left%2C_07-10-2026.jpg">Cutlass</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>. 2023 Tundra SR5 Double Cab: <a href="https://commons.wikimedia.org/wiki/File:2023_Toyota_Tundra_Double_Cab_SR5_Long_Bed_in_White%2C_Front_Right%2C_04-23-2023.jpg">Elise240SX</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. 2023 Sequoia Limited: <a href="https://commons.wikimedia.org/wiki/File:2023_Toyota_Sequoia_Limited_in_Wind_Chill_Pearl%2C_Front_Right%2C_01-16-2023.jpg">Elise240SX</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. 2025 Camry Hybrid LE: <a href="https://commons.wikimedia.org/wiki/File:2025_Toyota_Camry_Hybrid_LE_in_Celestial_Silver_Metallic%2C_front_left.jpg">Mr.choppers</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</p></div></footer>
@@ -257,7 +275,7 @@ footer{background:#000;color:#c8d2e4;padding:32px 0;font-size:14px}footer b{colo
 // EDIT PRICES AND COVERAGE HERE. 2 = full panel, 1 = part of the panel, 0 = not included
 const P=[
 {n:'Partial hood',p:1295,z:{hood:1,fen:1,bump:0,mir:2,cup:2,edge:2},has:'Front section of the hood and front fenders, mirrors, door edges and door cups.',step:'The bumper is not covered. The next package adds it.'},
-{n:'Partial hood + bumper',p:2995,z:{hood:1,fen:1,bump:2,mir:2,cup:2,edge:2},has:'Front section of the hood and front fenders, full front bumper, mirrors, door edges and door cups.',step:'The hood and fenders are covered at the front. Full front covers the whole panels.'},
+{n:'Partial hood + bumper',p:2595,z:{hood:1,fen:1,bump:2,mir:2,cup:2,edge:2},has:'Front section of the hood and front fenders, full front bumper, mirrors, door edges and door cups.',step:'The hood and fenders are covered at the front. Full front covers the whole panels.'},
 {n:'Full front',p:3995,z:{hood:2,fen:2,bump:2,mir:2,cup:2,edge:2},has:'Full hood, front fenders, full front bumper, mirrors, door edges and door cups.',step:'The most coverage, with no film line across the hood or fenders.'}];
 const R=[['hood','Hood'],['bump','Front bumper'],['fen','Front fenders'],['mir','Mirrors'],['edge','Door edges'],['cup','Door cups']];
 const V=[["rav4", "RAV4", "2026 RAV4 XLE Premium", "Elise240SX", "https://commons.wikimedia.org/wiki/File:2026_Toyota_Rav4_XLE_Premium_in_Wind_Chill_Pearl%2C_front_right%2C_2026-10-27.jpg"], ["tacoma", "Tacoma", "2025 Tacoma SR5 Double Cab", "Elise240SX", "https://commons.wikimedia.org/wiki/File:2025_Toyota_Tacoma_Double_Cab_SR5_4x4_in_Celestial_Silver_Metallic%2C_front_right%2C_2025-10-17.jpg"], ["4runner", "4Runner", "2025 4Runner TRD Sport", "Elise240SX", "https://commons.wikimedia.org/wiki/File:2025_Toyota_4Runner_TRD_Sport_in_Wind_Chill_Pearl%2C_front_right%2C_2025-05-18.jpg"], ["gh", "Grand Highlander", "2026 Grand Highlander Hybrid XLE", "Cutlass", "https://commons.wikimedia.org/wiki/File:2026_Toyota_Grand_Highlander_Hybrid_XLE_in_Wind_Chill_Pearl%2C_front_left%2C_07-10-2026.jpg"], ["tundra", "Tundra", "2023 Tundra SR5 Double Cab", "Elise240SX", "https://commons.wikimedia.org/wiki/File:2023_Toyota_Tundra_Double_Cab_SR5_Long_Bed_in_White%2C_Front_Right%2C_04-23-2023.jpg"], ["sequoia", "Sequoia", "2023 Sequoia Limited", "Elise240SX", "https://commons.wikimedia.org/wiki/File:2023_Toyota_Sequoia_Limited_in_Wind_Chill_Pearl%2C_Front_Right%2C_01-16-2023.jpg"], ["camry", "Camry", "2025 Camry Hybrid LE", "Mr.choppers", "https://commons.wikimedia.org/wiki/File:2025_Toyota_Camry_Hybrid_LE_in_Celestial_Silver_Metallic%2C_front_left.jpg"]];
@@ -328,15 +346,34 @@ pick(2);show('rav4');
 $('tog').onclick=()=>{$('tog').textContent=FX.toggle()?'Let it vanish again':'Keep film showing'};
 if(FX.still)$('tog').hidden=true;
 // self-healing illustration
+const HS=[[22,104,255],[140,196,234],[255,217,31],[255,138,28],[235,10,30]],hue=t=>{t=Math.max(0,Math.min(.9999,t))*4;const i=t|0,f=t-i;return HS[i].map((v,k)=>Math.round(v+(HS[i+1][k]-v)*f))};
 const cv=$('cv'),c=cv.getContext('2d');let s=7;const rnd=()=>(s=s*16807%2147483647)/2147483647;
 const L=Array.from({length:120},()=>({x:rnd(),y:rnd(),r:.05+rnd()*.28,a:rnd()*6.3,l:.15+rnd()*.5,d:rnd(),w:.5+rnd()*1.1}));
 function draw(){const k=Math.min(devicePixelRatio||1,2),W=cv.clientWidth,H=cv.clientHeight,t=$('heat').value/100;if(!W)return;cv.width=W*k;cv.height=H*k;c.scale(k,k);
  let g=c.createLinearGradient(0,0,W*.5,H);g.addColorStop(0,'#e02a35');g.addColorStop(.5,'#b5121f');g.addColorStop(1,'#5c050d');c.fillStyle=g;c.fillRect(0,0,W,H);
  g=c.createRadialGradient(W*.62,H*.36,0,W*.62,H*.36,W*.42);g.addColorStop(0,'rgba(255,255,255,.6)');g.addColorStop(.12,'rgba(255,235,235,.3)');g.addColorStop(1,'rgba(255,255,255,0)');c.fillStyle=g;c.fillRect(0,0,W,H);
  for(const q of L){const o=Math.max(0,Math.min(1,1.25-t*4.6-q.d*.25));if(!o)continue;const d=Math.hypot(q.x-.62,q.y-.36);c.strokeStyle=`rgba(255,255,255,${o*Math.max(.14,.75-d)})`;c.lineWidth=q.w;c.beginPath();c.arc(q.x*W,q.y*H,q.r*W,q.a,q.a+q.l);c.stroke()}
- $('hv').textContent=t<.06?'Cool':t<.27?'Warming':'Warm'}
-$('heat').oninput=draw;const ro=new ResizeObserver(draw);ro.observe(cv);
+ const m=t<.12?'Slide to add heat. Cold particles barely move, so the scratch stays.':t<.36?'Warming up. Particles start to activate and move into the scratch.':t<.7?'Warm. Particles are active and the scratch has filled in.':'Hot. Particles are fully active and the surface is flat.';if($('hv').textContent!=m)$('hv').textContent=m;$('heat').style.setProperty('--tc',`rgb(${hue(t)})`)}
+$('heat').oninput=()=>{draw();if(RM)pt(0)};const ro=new ResizeObserver(draw);ro.observe(cv);
 
+// particle activation simulation: spring-held particles, random kicks scale with heat
+const pc=$('pt'),pq=pc.getContext('2d'),RM=matchMedia('(prefers-reduced-motion:reduce)').matches,PX=20,PY=11;let pr=0,pl=0,pv=false,th=0;
+const PA=[];for(let j=0;j<PY;j++)for(let i=0;i<PX;i++)PA.push({u:(i+(j%2?.5:0)+(Math.random()-.5)*.3)/(PX-.5),v:.25+.75*(j+(j?(Math.random()-.5)*.3:0))/(PY-1),x:0,y:0,a:0,b:0,e:Math.random()});
+const PN=[];PA.forEach((m,i)=>{const r=i/PX|0,c=i%PX,o=r%2;if(c<PX-1)PN.push([i,i+1]);if(r<PY-1){if(c+o<PX)PN.push([i,i+PX+o]);if(c+o>0)PN.push([i,i+PX+o-1])}});
+function pt(now){pr=0;const W=pc.clientWidth,H=pc.clientHeight,k=Math.min(devicePixelRatio||1,2);if(!W)return;if(pc.width!=Math.round(W*k)||pc.height!=Math.round(H*k)){pc.width=Math.round(W*k);pc.height=Math.round(H*k)}
+ const dt=Math.min(.033,(now-pl)/1000||.016),tg=$('heat').value/100;pl=now;th=RM?tg:th+(tg-th)*Math.min(1,dt*5);
+ const q=pq,sm=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)},gap=1-sm((th-.06)/.28),U=W/PX,kick=U*(.5+15*th),R=Math.max(2.2,W*.0078);
+ q.setTransform(k,0,0,k,0,0);q.fillStyle='#07101f';q.fillRect(0,0,W,H);const C=hue(th).join();
+ let g=q.createLinearGradient(0,0,0,H);g.addColorStop(0,`rgba(${C},${.08+.3*th})`);g.addColorStop(1,`rgba(${C},.04)`);q.fillStyle=g;q.fillRect(0,0,W,H);
+ const top=x=>{const z=(x/W-.5)/.085;return .25*H-R*3+Math.exp(-z*z)*gap*H*.36+(RM?0:Math.sin(x/W*19+now/210)*th*H*.005)};
+ const X=[],Y=[];PA.forEach((m,i)=>{const z=(m.u-.5)/.085,dp=m.v-.25,f=Math.exp(-z*z)*Math.exp(-dp*3.2)*gap;
+  if(!RM){m.a+=(-60*m.x-5*m.a)*dt+(Math.random()-.5)*kick*Math.sqrt(dt)*6;m.b+=(-60*m.y-5*m.b)*dt+(Math.random()-.5)*kick*Math.sqrt(dt)*6;m.x+=m.a*dt;m.y+=m.b*dt}
+  X[i]=m.u*W+m.x+z*f*W*.02;Y[i]=Math.max(m.v*H+m.y+f*H*.36,top(X[i])+R*2)});
+ q.lineWidth=1.2;for(const[a,b]of PN){const d=Math.hypot(X[a]-X[b],Y[a]-Y[b])/U,o=Math.max(0,1-Math.max(0,d-1.15)*1.6);if(o){q.strokeStyle=`rgba(${C},${o*(.28+.35*th)})`;q.beginPath();q.moveTo(X[a],Y[a]);q.lineTo(X[b],Y[b]);q.stroke()}}
+ q.beginPath();for(let x=-4;x<=W+4;x+=4)q.lineTo(x,top(x));q.lineJoin='round';q.lineWidth=2.5;q.strokeStyle='#fff';q.stroke();
+ PA.forEach((m,i)=>{const on=Math.max(0,Math.min(1,th*1.25+(m.e-.5)*.3*Math.min(1,th*5))),c=hue(on).join(),gl=R*(1.6+2.2*th);q.fillStyle=`rgba(${c},${.12+.16*th})`;q.beginPath();q.arc(X[i],Y[i],gl,0,7);q.fill();q.fillStyle=`rgb(${c})`;q.beginPath();q.arc(X[i],Y[i],R,0,7);q.fill()});
+ if(pv&&!RM)pr=requestAnimationFrame(pt)}
+new IntersectionObserver(e=>{pv=e[0].isIntersecting;if(pv&&!pr){pl=performance.now();pr=requestAnimationFrame(pt)}}).observe(pc);
 // nanoscale healing illustration
 const mo=$('mo'),q=mo.getContext('2d'),NX=19,NY=8,red=matchMedia('(prefers-reduced-motion:reduce)').matches;let mt=0,hold2=red,vis=false,mr=0,lp=0,step=-1;
 const jit=Array.from({length:NX*NY},()=>[rnd()-.5,rnd()-.5,rnd()*6.28]);
