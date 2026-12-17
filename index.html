@@ -110,7 +110,7 @@ section.road .ph{grid-template-columns:minmax(0,1fr)}.fg.wide{aspect-ratio:1280/
 <p class="lead">Protect your investment. You only get factory paint once. Film goes on one time and helps keep that factory finish looking new.</p>
 <a class="btn" href="#packages">Protect my vehicle</a></div>
 <ul><li><b>One application, done</b>It goes on once, there's no polishing to keep up with, and it carries a lifetime warranty.</li>
-<li><b>It heals itself</b>Light scratches fade out with heat from the sun or the engine, and PPG built the top coat to go through car washes without swirling. <a href="#film">Try it below</a></li>
+<li><b>It heals itself</b>Light scratches fade out with heat from the sun or the engine, and PPG built the top coat to go through car washes without swirling. <a href="#try">Try it below</a></li>
 <li><b>You can't un-chip paint</b>After a rock breaks through, the choices are touch-up paint or a repaint. Film puts a layer in the way first.</li>
 <li><b>It helps hold your value</b>Condition is a big part of what your vehicle is worth, and chipped paint brings the number down. You pay for film once, and it helps protect that value every mile you drive.</li></ul></div></section>
 
@@ -192,12 +192,14 @@ h2,.lead{text-wrap:wrap}
 <section id="film"><div class="heal"><div class="w">
 <h2>PPG STREAM™ self-healing clearcoat layer eliminates light scratches</h2>
 <p class="lead">The film is 8 mil thick, made in the USA and built to stand up to weather, rocks and chips for the long run. The clear coat on top heals itself. Heat from the sun or the engine lets the surface settle back, so wash swirls and light scuffs fade out of the film. It works on light marks in the surface.</p>
+<h3 class="vh3">Watch it on a real panel</h3>
+<p class="lead vcap">PPG scratches the film and the paint, then adds heat. The film clears up. The paint stays scratched.</p><div class="vids one"><figure><video id="scratch" controls playsinline muted preload="none" poster="videos/scratch-test.jpg" width="1280" height="720" aria-label="PPG scratch test video"><source src="videos/scratch-test.mp4" type="video/mp4"></video></figure></div>
+<h3 class="vh3" id="try">Now try it yourself</h3>
 <div class="duo"><figure><canvas id="cv" role="img" aria-label="Illustration of swirl marks on a red panel fading as heat rises"></canvas><figcaption>On the surface</figcaption></figure>
 <figure><canvas id="pt" role="img" aria-label="Simulation of particles in the film speeding up with heat and filling in a scratch"></canvas><figcaption>Inside the film</figcaption></figure></div>
 <input id="heat" type="range" min="0" max="100" value="0" aria-label="Heat, from cold to hot" aria-describedby="hv">
 <div class="tk" aria-hidden="true"><span>Cold</span><span>Warm</span><span>Hot</span></div>
-<p id="hv" aria-live="polite"></p><h3 class="vh3">Now watch it on a real panel</h3>
-<p class="lead vcap">PPG scratches the film and the paint, then adds heat. The film clears up. The paint stays scratched.</p><div class="vids one"><figure><video id="scratch" controls playsinline muted preload="none" poster="videos/scratch-test.jpg" width="1280" height="720" aria-label="PPG scratch test video"><source src="videos/scratch-test.mp4" type="video/mp4"></video></figure></div>
+<p id="hv" aria-live="polite"></p>
 </div></div>
 <style>
 .nano{background:#1a1a1a;color:#fff;margin-top:72px;padding:72px 0}
@@ -392,7 +394,7 @@ const pc=$('pt'),pq=pc.getContext('2d'),RM=matchMedia('(prefers-reduced-motion:r
 const PA=[];for(let j=0;j<PY;j++)for(let i=0;i<PX;i++)PA.push({u:(i+(j%2?.5:0)+(Math.random()-.5)*.3)/(PX-.5),v:.25+.75*(j+(j?(Math.random()-.5)*.3:0))/(PY-1),x:0,y:0,a:0,b:0,e:Math.random()});
 const PN=[];PA.forEach((m,i)=>{const r=i/PX|0,c=i%PX,o=r%2;if(c<PX-1)PN.push([i,i+1]);if(r<PY-1){if(c+o<PX)PN.push([i,i+PX+o]);if(c+o>0)PN.push([i,i+PX+o-1])}});
 function pt(now){pr=0;const W=pc.clientWidth,H=pc.clientHeight,k=Math.min(devicePixelRatio||1,2);if(!W)return;if(pc.width!=Math.round(W*k)||pc.height!=Math.round(H*k)){pc.width=Math.round(W*k);pc.height=Math.round(H*k)}
- const dt=Math.min(.033,(now-pl)/1000||.016),tg=$('heat').value/100;pl=now;th=RM?tg:th+(tg-th)*Math.min(1,dt*5);
+ const dt=Math.max(0,Math.min(.033,(now-pl)/1000||.016)),tg=$('heat').value/100;pl=now;th=RM?tg:th+(tg-th)*Math.min(1,dt*5);
  const q=pq,sm=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)},gap=1-sm((th-.06)/.28),U=W/PX,kick=U*(.5+15*th),R=Math.max(2.2,W*.0078);
  q.setTransform(k,0,0,k,0,0);q.fillStyle='#07101f';q.fillRect(0,0,W,H);const C=hue(th).join();
  let g=q.createLinearGradient(0,0,0,H);g.addColorStop(0,`rgba(${C},${.08+.3*th})`);g.addColorStop(1,`rgba(${C},.04)`);q.fillStyle=g;q.fillRect(0,0,W,H);
