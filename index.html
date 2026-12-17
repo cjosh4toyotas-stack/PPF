@@ -327,7 +327,7 @@ function film(host,cv,cover,modes){const c=cv.getContext('2d'),CYC=17; // second
  // the selector runs a wider set: electric blues into light purples, and stronger fills
  const vivid=!!modes,RGB=vivid?[[0,40,220],[0,72,255],[0,104,255],[0,138,255],[0,170,255],[30,200,255],[40,120,255],[90,100,255],[126,112,255],[158,140,255]]:[[4,36,150],[0,62,205],[0,92,245],[0,132,255],[20,172,255],[90,214,255],[190,246,255]],N=RGB.length,
  FA=vivid?[.22,.28,.32,.34,.36,.38,.34,.34,.38,.42]:0;
- let g=null,on={},parts=[],T=0,prev=0,raf=0,seen=false,play=!still,A=[1,0,0],mode='auto',mix=0,tv=1;
+ let g=null,on={},parts=[],T=0,prev=0,raf=0,seen=false,play=!still,A=[1,0,0],mode='auto',mix=0,tv=1,ph=0,near=false; // ph: road photos open with the film on and hold there until the photo is half on screen
  function size(){const w=host.clientWidth,b=g.box,k=Math.min(devicePixelRatio||1,2);if(!w)return;let h=w*b[3]/b[2],s=w/b[2],x=0,y=0;
   if(cover){h=host.clientHeight;s=Math.max(w/b[2],h/b[3]);const p=getComputedStyle(host).backgroundPosition.split(' ').map(v=>parseFloat(v)/100);x=(w-b[2]*s)*p[0];y=(h-b[3]*s)*(p[1]??p[0])}
   cv.width=Math.round(w*k);cv.height=Math.round(h*k);cv.style.height=h+'px';A=[s*k,x*k-b[0]*s*k,y*k-b[1]*s*k]}
@@ -341,13 +341,13 @@ function film(host,cv,cover,modes){const c=cv.getContext('2d'),CYC=17; // second
    for(let a=Math.floor(U[0]/(1.5*s))-1;a<=U[1]/(1.5*s)+1;a++)for(let b=Math.floor(U[2]/hh)-1;b<=U[3]/hh+1;b++){const u=a*1.5*s,v=(b+(a&1?.5:0))*hh,q=pr(u,v);
     if(q[0]<x0-18||q[0]>x1+18||q[1]<y0-18||q[1]>y1+18)continue;const P=[];for(let i=0;i<6;i++)P.push(pr(u+s*Math.cos(i*Math.PI/3),v+s*Math.sin(i*Math.PI/3)));
     if(![q,...P].some(e=>c.isPointInPath(path,e[0],e[1],'evenodd')))continue;
-    const d=cl((g.left?q[0]-X0:X1-q[0])/(X1-X0));cells.push({u,v,P,c:q,a0:.02+d*.12+rnd()*.07,z0:.63+d*.1+rnd()*.09,x:rnd(),y:rnd(),n:rnd(),r:.5+rnd()*1.6})}
+    const d=cl((g.left?q[0]-X0:X1-q[0])/(X1-X0));cells.push({u,v,P,c:q,a0:.02+d*.12+rnd()*.07,z0:.63+d*.1+rnd()*.09,x:modes?rnd():pickV(),y:modes?rnd():pickV(),n:rnd(),r:.5+rnd()*1.6})}
    parts.push({path,hood,s,pr,cells,arcs:[],big:cells.length>60})}}
  // every cell drifts between random blues on its own clock, with a few sparking bright
  const pickV=()=>{const r=rnd();if(vivid)return r<.76?rnd()*.68:.7+rnd()*.3;return r<.09?.8+rnd()*.2:r<.36?.42+rnd()*.3:rnd()*.34};
  function arc(p){const s=p.cells[rnd()*p.cells.length|0];let x=s.u+p.s,y=s.v,B=true,last=-1;const pts=[p.pr(x,y)];for(let i=0;i<7+rnd()*12;i++){const o=(B?[0,120,240]:[60,180,300]).filter(a=>a!==last),a=o[rnd()*o.length|0];last=(a+180)%360;x+=p.s*Math.cos(a*Math.PI/180);y+=p.s*Math.sin(a*Math.PI/180);pts.push(p.pr(x,y));B=!B}return{pts,t:0,n:.6+rnd()*.7}}
  const line=(P,o)=>{P.forEach((q,i)=>c[i?'lineTo':'moveTo'](q[0],q[1]));if(o)c.closePath()};
- function draw(dt){const t=T/CYC%1,W=g.lw||1;if(mode!='auto'){const q=mode=='on'?1:0;if(mix==0)tv=q;mix=Math.min(1,mix+dt/.9);tv+=cl(q-tv,-dt/.9,dt/.9)}const fx=a=>a+(sm(tv)-a)*sm(mix),lvl=fx(sm((t-.04)/.26)*(1-sm((t-.68)/.26)));
+ function draw(dt){const t=(T+ph)/CYC%1,W=g.lw||1;if(mode!='auto'){const q=mode=='on'?1:0;if(mix==0)tv=q;mix=Math.min(1,mix+dt/.9);tv+=cl(q-tv,-dt/.9,dt/.9)}const fx=a=>a+(sm(tv)-a)*sm(mix),lvl=fx(sm((t-.04)/.26)*(1-sm((t-.68)/.26)));
   c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,cv.width,cv.height);c.setTransform(A[0],0,0,A[0],A[1],A[2]);c.lineJoin=c.lineCap='round';
   for(const p of parts){c.save();c.clip(p.path,'evenodd');const B={},w=p.hood?W*.7:W;
    for(const h of p.cells){h.n+=dt*h.r;if(h.n>=1){h.n=0;h.x=h.y;h.y=pickV();h.r=!vivid&&h.y>.75?2.6+rnd()*2:.55+rnd()*1.7}
@@ -362,15 +362,15 @@ function film(host,cv,cover,modes){const c=cv.getContext('2d'),CYC=17; // second
   if(on.cup)for(const q of g.cup){const r=q[2]||16;c.beginPath();c.ellipse(q[0],q[1],r,r*1.12,0,0,7);c.fillStyle=`rgba(0,92,235,${.3*lvl*pulse})`;c.fill();c.strokeStyle=`rgba(0,130,255,${.14*lvl})`;c.lineWidth=3*W;c.stroke();c.strokeStyle=`rgba(160,232,255,${.42*lvl})`;c.lineWidth=.9*W;c.stroke();
    c.save();c.clip();c.beginPath();const s=r*.4;for(let a=-3;a<4;a++)for(let e=-3;e<4;e++){const x=q[0]+a*1.5*s,y=q[1]+(e+(a&1?.5:0))*s*1.732;for(let i=0;i<6;i++)c[i?'lineTo':'moveTo'](x+s*Math.cos(i*Math.PI/3),y+s*Math.sin(i*Math.PI/3));c.closePath()}c.strokeStyle=`rgba(125,225,255,${.6*lvl*pulse})`;c.lineWidth=W;c.stroke();c.restore()}
   if(on.edge)for(const q of g.edge){c.beginPath();for(let i=0;i<q.length;i+=2)c[i?'lineTo':'moveTo'](q[i],q[i+1]);c.strokeStyle=`rgba(0,120,255,${.22*lvl*pulse})`;c.lineWidth=4*W;c.stroke();c.strokeStyle=`rgba(150,230,255,${.55*lvl})`;c.lineWidth=1.4*W;c.stroke()}}
- function frame(now){raf=0;if(now-prev>30){const dt=Math.min(.06,(now-prev)/1000);prev=now;T+=dt;draw(dt)}go()}
+ function frame(now){raf=0;if(now-prev>30){const dt=Math.min(.06,(now-prev)/1000);prev=now;T+=dt;if(!modes&&!near)ph-=dt;draw(dt)}go()}
  function go(){if(!raf&&seen&&play&&g)raf=requestAnimationFrame(frame)}
  const bt=document.createElement('button');bt.type='button';bt.className='pz';const lab=()=>{bt.innerHTML=play?'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/></svg>':'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4.8v14.4L19.5 12z"/></svg>';bt.setAttribute('aria-label',play?'Pause film animation':'Play film animation');bt.title=play?'Pause':'Play'};
  bt.onclick=()=>{play=!play;lab();prev=performance.now();if(!play&&raf){cancelAnimationFrame(raf);raf=0}go()};lab();if(!modes)host.append(bt);
  else{const bs=[...modes.children],mark=()=>bs.forEach(b=>b.setAttribute('aria-pressed',b.dataset.m==mode));if(still){mode='on';mix=tv=1}mark();
   modes.onclick=e=>{const b=e.target.closest('button');if(!b||b.dataset.m==mode)return;const was=mode;mode=b.dataset.m;mark();
    if(mode=='auto'){if(was!='auto'){T=tv>.5?CYC*.45:0;mix=0}play=true}else if(still){play=false;mix=1;tv=mode=='on'?1:0;draw(0)}prev=performance.now();go()}}
- new ResizeObserver(()=>{if(g){size();draw(0)}}).observe(host);new IntersectionObserver(e=>{seen=e[e.length-1].isIntersecting;prev=performance.now();go()}).observe(host);
- const o={set(geo,z){if(geo)g=geo;if(z)on=z;if(!g)return;build();if(mode!='auto'){mix=1;tv=mode=='on'?1:0}T=play?.2:CYC*.48;draw(0);go()},seek(x){T=x;draw(0)}};FXS.push(o);return o}
+ new ResizeObserver(()=>{if(g){size();draw(0)}}).observe(host);new IntersectionObserver(e=>{const l=e[e.length-1];seen=l.isIntersecting;near=l.intersectionRatio>=.5;if(!seen&&!modes&&play&&g){ph=CYC*.48-T;draw(0)}prev=performance.now();go()},{threshold:[0,.5]}).observe(host);
+ const o={set(geo,z){if(geo)g=geo;if(z)on=z;if(!g)return;build();if(mode!='auto'){mix=1;tv=mode=='on'?1:0}T=play?.2:CYC*.48;ph=modes||!play?0:CYC*.48-T;draw(0);go()},seek(x){ph=0;T=x;draw(0)}};FXS.push(o);return o}
 const FX=(()=>{const f=film($('fx').parentNode,$('fx'),0,$('modes'));return{set(k,z){f.set(k&&GEO[k],z)}}})();
 document.querySelectorAll('[data-film]').forEach(h=>{const cv=document.createElement('canvas');cv.setAttribute('aria-hidden','true');h.append(cv);film(h,cv,h.dataset.cover).set(ROAD[h.dataset.film],{hood:1,body:1,mir:1,cup:1,edge:1})});
 $('who').innerHTML=V.map(v=>`<button type="button" data-v="${v[0]}">${v[1]}</button>`).join('');
