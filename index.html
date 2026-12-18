@@ -348,8 +348,8 @@ function film(host,cv,cover,modes){const c=cv.getContext('2d'),CYC=17; // second
  const rnd=Math.random,cl=(x,a=0,b=1)=>x<a?a:x>b?b:x,sm=x=>{x=cl(x);return x*x*x*(x*(6*x-15)+10)};
  // deep blue to electric cyan
  // the selector runs a wider set: electric blues into light purples, and stronger fills
- const vivid=!!modes,RGB=vivid?[[0,40,220],[0,72,255],[0,104,255],[0,138,255],[0,170,255],[30,200,255],[40,120,255],[90,100,255],[126,112,255],[158,140,255]]:[[4,36,150],[0,62,205],[0,92,245],[0,132,255],[20,172,255],[90,214,255],[190,246,255]],N=RGB.length,
- FA=vivid?[.18,.22,.26,.27,.29,.3,.27,.27,.3,.34]:0;
+ const vivid=!!modes,RGB=vivid?[[0,30,190],[0,48,225],[8,66,240],[18,84,248],[28,98,240],[48,82,236],[66,72,230],[90,80,226],[116,90,230],[140,108,238]]:[[4,36,150],[0,62,205],[0,92,245],[0,132,255],[20,172,255],[90,214,255],[190,246,255]],N=RGB.length,
+ FA=vivid?[.13,.16,.19,.2,.21,.22,.2,.2,.22,.25]:0;
  let g=null,on={},parts=[],T=0,prev=0,raf=0,seen=false,play=!still,A=[1,0,0],mode='auto',mix=0,tv=1,ph=0,near=false; // ph: road photos open with the film on and hold there until the photo is half on screen
  function size(){const w=host.clientWidth,b=g.box,k=Math.min(devicePixelRatio||1,2);if(!w)return;let h=w*b[3]/b[2],s=w/b[2],x=0,y=0;
   if(cover){h=host.clientHeight;s=Math.max(w/b[2],h/b[3]);const p=getComputedStyle(host).backgroundPosition.split(' ').map(v=>parseFloat(v)/100);x=(w-b[2]*s)*p[0];y=(h-b[3]*s)*(p[1]??p[0])}
@@ -364,7 +364,7 @@ function film(host,cv,cover,modes){const c=cv.getContext('2d'),CYC=17; // second
    for(let a=Math.floor(U[0]/(1.5*s))-1;a<=U[1]/(1.5*s)+1;a++)for(let b=Math.floor(U[2]/hh)-1;b<=U[3]/hh+1;b++){const u=a*1.5*s,v=(b+(a&1?.5:0))*hh,q=pr(u,v);
     if(q[0]<x0-18||q[0]>x1+18||q[1]<y0-18||q[1]>y1+18)continue;const P=[];for(let i=0;i<6;i++)P.push(pr(u+s*Math.cos(i*Math.PI/3),v+s*Math.sin(i*Math.PI/3)));
     if(![q,...P].some(e=>c.isPointInPath(path,e[0],e[1],'evenodd')))continue;
-    const d=cl((g.left?q[0]-X0:X1-q[0])/(X1-X0));cells.push({u,v,P,c:q,a0:.02+d*.12+rnd()*.07,z0:.63+d*.1+rnd()*.09,x:modes?rnd():pickV(),y:modes?rnd():pickV(),n:rnd(),r:.5+rnd()*1.6,o:vivid&&rnd()<.3})}
+    const d=cl((g.left?q[0]-X0:X1-q[0])/(X1-X0));cells.push({u,v,P,c:q,a0:.02+d*.12+rnd()*.07,z0:.63+d*.1+rnd()*.09,x:modes?rnd():pickV(),y:modes?rnd():pickV(),n:rnd(),r:.5+rnd()*1.6,o:vivid&&rnd()<.45})}
    parts.push({path,hood,s,pr,cells,arcs:[],big:cells.length>60})}}
  // every cell drifts between random blues on its own clock, with a few sparking bright
  const pickV=()=>{const r=rnd();if(vivid)return r<.76?rnd()*.68:.7+rnd()*.3;return r<.09?.8+rnd()*.2:r<.36?.42+rnd()*.3:rnd()*.34};
@@ -373,12 +373,12 @@ function film(host,cv,cover,modes){const c=cv.getContext('2d'),CYC=17; // second
  function draw(dt){const t=(T+ph)/CYC%1,W=g.lw||1;if(mode!='auto'){const q=mode=='on'?1:0;if(mix==0)tv=q;mix=Math.min(1,mix+dt/.9);tv+=cl(q-tv,-dt/.9,dt/.9)}const fx=a=>a+(sm(tv)-a)*sm(mix),lvl=fx(sm((t-.04)/.26)*(1-sm((t-.68)/.26)));
   c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,cv.width,cv.height);c.setTransform(A[0],0,0,A[0],A[1],A[2]);c.lineJoin=c.lineCap='round';
   for(const p of parts){c.save();c.clip(p.path,'evenodd');const B={},w=p.hood?W*.7:W;
-   for(const h of p.cells){h.n+=dt*h.r;if(h.n>=1){h.n=0;h.x=h.y;h.y=pickV();h.r=!vivid&&h.y>.75?2.6+rnd()*2:.55+rnd()*1.7;if(vivid)h.o=rnd()<.3}
+   for(const h of p.cells){h.n+=dt*h.r;if(h.n>=1){h.n=0;h.x=h.y;h.y=pickV();h.r=!vivid&&h.y>.75?2.6+rnd()*2:.55+rnd()*1.7;if(vivid)h.o=rnd()<.45}
     const a=fx(sm((t-h.a0)/.13)*(1-sm((t-h.z0)/.15)));if(a<.02)continue;
     const f=h.n*h.n*(3-2*h.n),v=h.x+(h.y-h.x)*f,k=h.o?'o'+Math.min(9,a*10|0):Math.min(N-1,v*N|0)*10+Math.min(9,a*10|0);(B[k]||(B[k]=[])).push(h)}
-   for(const k in B){if(k[0]=='o'){const a=(+k[1]+1)/10;c.beginPath();for(const h of B[k])line(h.P,1);c.strokeStyle=`rgba(0,110,255,${.18*a})`;c.lineWidth=2.8*w;c.stroke();c.strokeStyle=`rgba(80,205,255,${.5*a})`;c.lineWidth=w;c.stroke();continue}
+   for(const k in B){if(k[0]=='o'){const a=(+k[1]+1)/10;c.beginPath();for(const h of B[k])line(h.P,1);c.strokeStyle=`rgba(0,110,255,${.18*a})`;c.lineWidth=2.8*w;c.stroke();c.strokeStyle=`rgba(80,150,255,${.45*a})`;c.lineWidth=w;c.stroke();continue}
     const i=k/10|0,a=(k%10+1)/10,m=RGB[i],e=i/(N-1);c.beginPath();for(const h of B[k])line(h.P,1);
-    c.fillStyle=`rgba(${m},${(vivid?FA[i]:.05+.37*e*e+.06*e)*a})`;c.fill();c.strokeStyle=vivid?`rgba(${m},${.16*a})`:`rgba(0,120,255,${(.05+.24*e)*a})`;c.lineWidth=2.8*w;c.stroke();c.strokeStyle=vivid?`rgba(${i>7?'170,160,255':'80,205,255'},${.5*a})`:`rgba(${RGB[Math.min(N-1,i+3)]},${(.26+.5*e)*a})`;c.lineWidth=w;c.stroke()}
+    c.fillStyle=`rgba(${m},${(vivid?FA[i]:.05+.37*e*e+.06*e)*a})`;c.fill();c.strokeStyle=vivid?`rgba(${m},${.16*a})`:`rgba(0,120,255,${(.05+.24*e)*a})`;c.lineWidth=2.8*w;c.stroke();c.strokeStyle=vivid?`rgba(${i>7?'160,150,255':'80,150,255'},${.45*a})`:`rgba(${RGB[Math.min(N-1,i+3)]},${(.26+.5*e)*a})`;c.lineWidth=w;c.stroke()}
    if(p.big&&dt){if(lvl>.35&&p.arcs.length<3&&rnd()<dt*1.8)p.arcs.push(arc(p));p.arcs=p.arcs.filter(q=>(q.t+=dt)<q.n)}
    for(const q of p.arcs){const f=q.t/q.n,a=Math.sin(f*Math.PI)*lvl;c.beginPath();line(q.pts.slice(0,Math.ceil(q.pts.length*Math.min(1,f*1.8))));c.strokeStyle=`rgba(0,160,255,${.45*a})`;c.lineWidth=7*W;c.stroke();c.strokeStyle=`rgba(225,250,255,${.9*a})`;c.lineWidth=1.8*W;c.stroke()}
    c.restore();c.strokeStyle=`rgba(0,130,255,${.12*lvl})`;c.lineWidth=3*W;c.stroke(p.path);c.strokeStyle=`rgba(160,232,255,${.36*lvl})`;c.lineWidth=.9*W;c.stroke(p.path)}
